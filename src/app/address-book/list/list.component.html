@@ -1,0 +1,54 @@
+<dx-data-grid
+  [dataSource]="contacts"
+  [showBorders]="true"
+  (onRowClick)="onRowClick($event)"
+>
+  <dxo-toolbar>
+    <dxi-item location="before">
+      <div class="grid-title">Address Book</div>
+    </dxi-item>
+
+    <dxi-item location="after">
+      <dx-button
+        text="Add Contact"
+        type="default"
+        (onClick)="openCreatePopup()"
+      ></dx-button>
+    </dxi-item>
+  </dxo-toolbar>
+
+  <dxi-column dataField="name" caption="Name"></dxi-column>
+  <dxi-column dataField="email" caption="Email"></dxi-column>
+  <dxi-column dataField="phone" caption="Phone"></dxi-column>
+
+  <dxi-column
+    caption="Address"
+    [calculateCellValue]="getFullAddress"
+  ></dxi-column>
+
+  <dxi-column caption="Action" cellTemplate="deleteTemplate"></dxi-column>
+
+  <div *dxTemplate="let data of 'deleteTemplate'">
+    <dx-button
+      text="Delete"
+      type="danger"
+      (onClick)="deleteContact(data.data, $event.event)"
+    ></dx-button>
+  </div>
+</dx-data-grid>
+
+<dx-popup
+  [(visible)]="popupVisible"
+  [width]="500"
+  [height]="'auto'"
+  [showTitle]="true"
+  [title]="isCreateMode ? 'Create Contact' : 'Contact Details'"
+>
+  <app-modal
+    [contact]="selectedContact"
+    [isCreateMode]="isCreateMode"
+    [stateList]="addressBookService.stateList"
+    (save)="saveContact($event)"
+    (cancel)="closePopup()"
+  ></app-modal>
+</dx-popup>

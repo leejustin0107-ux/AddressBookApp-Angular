@@ -1,0 +1,75 @@
+<div class="form-container">
+  <label>Name</label>
+  <dx-text-box
+    [(value)]="formData.name"
+    [disabled]="!isEditable"
+  ></dx-text-box>
+
+  <label>Email</label>
+  <dx-text-box
+    [(value)]="formData.email"
+    [disabled]="!isEditable"
+  ></dx-text-box>
+
+  <label>Phone</label>
+  <dx-text-box
+    [(value)]="formData.phone"
+    [disabled]="!isEditable"
+  ></dx-text-box>
+
+  <label>Street</label>
+  <dx-text-box
+    [(value)]="formData.street"
+    [disabled]="!isEditable"
+  ></dx-text-box>
+
+  <label>State</label>
+  <dx-select-box
+    [items]="stateList"
+    [(value)]="formData.state"
+    [disabled]="!isEditable"
+  ></dx-select-box>
+
+  <label>Postcode</label>
+  <dx-text-box
+    [(value)]="formData.postcode"
+    [disabled]="!isEditable"
+  ></dx-text-box>
+
+  <label>Description</label>
+  <dx-text-box
+    [(value)]="formData.description"
+    [disabled]="!isEditable"
+  ></dx-text-box>
+
+  <div class="button-row">
+    <dx-button
+      *ngIf="isCreateMode"
+      text="Create"
+      type="success"
+      [disabled]="!isFormValid()"
+      (onClick)="submit()"
+    ></dx-button>
+
+    <dx-button
+      *ngIf="!isCreateMode && !isEditable"
+      text="Edit"
+      type="default"
+      (onClick)="enableEdit()"
+    ></dx-button>
+
+    <dx-button
+      *ngIf="!isCreateMode && isEditable"
+      text="Save"
+      type="success"
+      [disabled]="!isFormValid()"
+      (onClick)="submit()"
+    ></dx-button>
+
+    <dx-button
+      text="Cancel"
+      type="normal"
+      (onClick)="cancel.emit()"
+    ></dx-button>
+  </div>
+</div>

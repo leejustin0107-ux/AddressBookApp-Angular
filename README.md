@@ -1,59 +1,42 @@
-# AddressBookAngular
+# Angular DevExtreme Address Book
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.4.
+A simple address book application with CRUD functionality using Angular and DevExtreme DataGrid.
 
-## Development server
+## Features
 
-To start a local development server, run:
+* View contacts in a table
+* Add new contacts using a popup modal
+* Click a row to view and edit contact details
+* Delete contacts with confirmation
+* Form validation for name, email, phone, address, and postcode
+* Contact data is stored in an array without a real database
+
+## How to Run
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the project:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open in browser:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```txt
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Screenshot
 
-```bash
-ng generate --help
-```
+![Address Book Screenshot](./src/app/address-book/screenshots/address-book.png)
 
-## Building
+## Demo Video
 
-To build the project run:
+[Watch the demo video](./src/app/address-book/demo/address-book-demo.mp4)
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
